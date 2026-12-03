@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A little universe of N</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fbf6f2;
+      --plum: #503348;
+      --rose: #c77f99;
+      --pink: #ead0d8;
+      --muted: #897783;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--plum);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 30px 6%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: #f0dce3;
+      filter: blur(85px);
+      opacity: .7;
+      top: 10%;
+      right: -180px;
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .logo {
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    .edition {
+      border-bottom: 1px solid var(--pink);
+      padding-bottom: 7px;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 8%;
+      max-width: 1300px;
+      width: 100%;
+      margin: 55px auto;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 590px;
+      justify-self: center;
+      animation: rise 1s ease both;
+    }
+
+    .photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 20px -20px -20px 20px;
+      border: 1px solid var(--rose);
+      opacity: .7;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: min(72vh, 690px);
+      min-height: 420px;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+      background: var(--pink);
+    }
+
+    .photo-label {
+      position: absolute;
+      z-index: 2;
+      bottom: 22px;
+      left: -18px;
+      background: var(--plum);
+      color: white;
+      padding: 13px 20px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 17px;
+    }
+
+    .intro {
+      animation: rise 1s .2s ease both;
+    }
+
+    .eyebrow {
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 27px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: clamp(52px, 7vw, 94px);
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--rose);
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    .description {
+      margin-top: 30px;
+      max-width: 340px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .start {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 42px;
+      padding: 17px 24px;
+      background: var(--plum);
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .3s ease;
+    }
+
+    .start:hover {
+      background: var(--rose);
+      transform: translateY(-4px);
+    }
+
+    .arrow {
+      font-size: 20px;
+      line-height: 10px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a695a0;
+      font-size: 11px;
+      letter-spacing: 1px
+      text-transform: uppercase;
+    }
+
+    .footer-line {
+      height: 1px;
+      background: var(--pink);
+      flex: 1;
+      margin: 0 20px;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    max-width: 760px {
+      .page {
+        padding: 24px 7%;
+      }
+
+      header {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        margin: 45px auto;
+      }
+
+      .photo-wrap {
+        width: 88%;
+        max-width: 430px;
+      }
+
+      .photo-wrap img {
+        height: 52vh;
+        min-height: 330px;
+      }
+
+      .intro {
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-size: clamp(55px, 15vw, 76px);
+      }
+
+      .description {
+        margin: 22px auto 0;
+      }
+
+      .start {
+        margin-top: 28px;
+      }
+
+      footer {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <div class="logo">A little universe of N</div>
+      <div class="edition">A special day - 01</div>
+    </header>
+
+    <main>
+      <div class="photo-wrap">
+        <img src="images/nastya-main.jpg" alt="Настя">
+        <div class="photo-label">for someone special</div>
+      </div>
+
+      <div class="intro">
+        <div class="eyebrow">A day made for you</div>
+
+        <h1>
+          Happy
+          <span>Birthday!</span>
+        </h1>
+
+        <p class="description">
+          Настеночка, с днём твоего рождения!
+
+          Эта маленькая история посвящена тебе.
+
+          Здесь собраны слова и моменты, которые
+          мне хочется сохранить.
+        </p>
+
+        <a class="start" href="story.html">
+          <span>Начать историю</span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <span>Made with love</span>
+      <div class="footer-line"></div>
+      <span>For princess</span>
+    </footer>
+
+  </div>
+</body>
+</html>;

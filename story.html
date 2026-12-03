@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Nastya ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #fbf6f2;
+      --plum: #503348;
+      --rose: #c77f99;
+      --pink: #ead0d8;
+      --muted: #897783;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--plum);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .topbar {
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eadde1;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .topbar a {
+      color: var(--plum);
+      text-decoration: none;
+    }
+
+    section {
+      padding: 110px 8%;
+    }
+
+    .section-label {
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    h2 em {
+      color: var(--rose);
+      font-weight: 500;
+    }
+
+    .about {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .about-heading {
+      margin-bottom: 65px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .quality {
+      padding: 34px;
+      min-height: 180px;
+      background: #f1e4e8;
+      transition: .3s ease;
+    }
+
+    .quality:nth-child(2),
+    .quality:nth-child(3) {
+      background: #f7ecee;
+    }
+
+    .quality:hover {
+      transform: translateY(-5px);
+    }
+
+    .quality-number {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--rose);
+    }
+
+    .quality h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      font-weight: 500;
+      margin: 25px 0 10px;
+    }
+
+    .quality p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 350px;
+    }
+
+    .small-note {
+      margin-top: 55px;
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-style: italic;
+      text-align: right;
+      color: var(--rose);
+    }
+
+    .letter-section {
+      padding-top: 130px;
+      padding-bottom: 130px;
+    }
+
+    .letter {
+      max-width: 790px;
+      margin: auto;
+      padding: 65px 70px;
+      border: 1px solid #dfc5cf;
+      position: relative;
+      background: #fffaf7;
+      box-shadow: 15px 15px 0 #f0e1e6;
+    }
+
+    .letter::before {
+      content: "♡";
+      position: absolute;
+      top: -25px;
+      right: 35px;
+      color: var(--rose);
+      font-size: 45px;
+      background: var(--cream);
+      padding: 0 10px;
+    }
+
+    .letter h2 {
+      font-size: clamp(38px, 5vw, 58px);
+      margin-bottom: 35px;
+    }
+
+    .letter-text {
+      color: #786875;
+      font-size: 15px;
+      line-height: 2.1;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 35px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: var(--rose);
+      font-size: 26px;
+    }
+
+    .video-section {
+      background: var(--plum);
+      color: white;
+      text-align: center;
+      padding: 110px 7% 90px;
+    }
+
+    .video-section .section-label {
+      color: #e3a9bd;
+    }
+
+    .video-section h2 em {
+      color: #e3a9bd;
+    }
+
+    .video-wrap {
+      max-width: 850px;
+      margin: 50px auto 0;
+      padding: 10px;
+      border: 1px solid #b68b9f;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 75vh;
+      background: #2b1d29;
+    }
+
+    .video-caption {
+      margin-top: 25px;
+      color: #e8d6df;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 20px;
+    }
+
+    .final-message {
+      margin-top: 85px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(35px, 6vw, 65px);
+      line-height: 1.2;
+    }
+
+    .final-message span {
+      display: block;
+      color: #e3a9bd;
+      font-style: italic;
+    }
+
+    .end-note {
+      margin-top: 22px;
+      color: #d3bdc9;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    max-width: 700px {
+      .topbar {
+        padding: 20px 6%;
+        font-size: 9px;
+      }
+
+      section {
+        padding: 80px 7%;
+      }
+
+      .about-heading {
+        margin-bottom: 38px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quality {
+        min-height: 155px;
+        padding: 27px;
+      }
+
+      .small-note {
+        font-size: 21px;
+      }
+
+      .letter {
+        padding: 45px 27px;
+      }
+
+      .letter-text {
+        font-size: 14px;
+      }
+
+      .video-section {
+        padding: 80px 6%;
+      }
+
+      .video-wrap {
+        padding: 5px;
+        margin-top: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <a href="index.html">← Back</a>
+    <span>A little universe of N</span>
+    <span>02 / 03</span>
+  </div>
+
+  <section>
+    <div class="about">
+
+      <div class="about-heading">
+        <div class="section-label">Chapter one · About you</div>
+        <h2>Несколько слов
+<em>о тебе.</em></h2>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="quality">
+          <div class="quality-number">01 —</div>
+          <h3>Твоя улыбка</h3>
+          <p>В ней есть что-то особенное, что делает даже обычный день чуточку лучше.</p>
+        </div>
+
+        <div class="quality">
+          <div class="quality-number">02 —</div>
+          <h3>Твоя индивидуальность</h3>
+          <p>Мне нравится, что ты остаёшься собой. В этом есть своя особенная красота.</p>
+        </div>
+
+        <div class="quality">
+          <div class="quality-number">03 —</div>
+          <h3>Твоя доброта</h3>
+          <p>Пусть рядом с тобой всегда будут люди, которые ценят твоё тепло.</p>
+        </div>
+
+        <div class="quality">
+          <div class="quality-number">04 —</div>
+          <h3>Твоя красота</h3>
+          <p>Ты красива не только внешне. В тебе есть то, что невозможно описать одним словом.</p>
+        </div>
+
+      </div>
+
+      <div class="small-note">And that's just a little part of you ♡</div>
+
+    </div>
+  </section>
+
+  <section class="letter-section">
+
+    <div class="letter">
+
+      <div class="section-label">Chapter two · A little letter</div>
+
+      <h2>Для тебя,
+<em>Настюш!!</em></h2>
+
+      <div class="letter-text"> Настёночка, с днём рождения!
+
+Я даже не знаю, как подобрать слова, чтобы передать, насколько ты мне дорога. Я очень счастлива, что однажды наши пути пересеклись и ты стала частью моей жизни. Ты для меня гораздо больше, чем просто близкий человек. Мне дороги наши моменты, разговоры, улыбки и даже самые маленькие мелочи, которые, возможно, для кого-то ничего не значат, но для меня имеют огромное значение.
+
+Я хочу, чтобы ты всегда улыбалась, чтобы у тебя всё получалось, чтобы ты никогда не теряла веру в себя и знала, насколько ты прекрасная. Пусть в твоей жизни будет много любви, нежности, счастливых моментов и исполнения самых заветных желаний.
+
+Я хочу ещё очень много воспоминаний с тобой, много общих фотографий, разговоров обо всём на свете и моментов, к которым мы будем возвращаться с улыбкой. 
+Спасибо тебе за то, что ты есть. Я очень ценю тебя и надеюсь, что смогу подарить тебе хотя бы частичку того счастья, которого ты заслуживаешь. 
+
+</div>
+
+      <div class="signature">С любовью, Твоя Анюта</div>
+
+    </div>
+
+  </section>
+
+  <section class="video-section">
+
+    <div class="section-label">The last chapter · A memory</div>
+
+    <h2>Один момент,
+<em>который хочется сохранить.</em></h2>
+
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata">
+        <source src="videos/our-video.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <p class="video-caption">A little memory of us.</p>
+
+    <div class="final-message">
+      С днём рождения,
+      <span>Настюш!</span>
+    </div>
+
+    <p class="end-note">Made especially for you</p>
+
+  </section>
+
+</body>
+</html>
